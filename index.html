@@ -3,57 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calculadora</title>
+  <title>Modelo 7 — Calculadora</title>
+  <meta name="description" content="Calculadora científica con parser de expresiones, historial persistente, memoria y temas." />
+  <meta name="theme-color" content="#08080f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-theme="aurora">
 
-  <main class="calculator" aria-label="Calculadora Modelo 7">
+  <div class="bg" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+    <div class="grain"></div>
+  </div>
 
-    <header class="plate">
-      <span class="plate__name">CALCULADORA</span>
-      <span class="plate__tag"></span>
-    </header>
+  <main class="app">
 
-    <section class="tape" id="tape" aria-label="Historial de operaciones">
-      <p class="tape__empty" id="tapeEmpty">— sin operaciones aún —</p>
+    <section class="calc" aria-label="Calculadora Modelo 7">
+
+      <header class="calc__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Modelo 7</span>
+        </div>
+
+        <div class="segmented" role="radiogroup" aria-label="Modo">
+          <span class="segmented__pill" aria-hidden="true"></span>
+          <button class="segmented__btn is-active" role="radio" aria-checked="true" data-mode="basic">Básica</button>
+          <button class="segmented__btn" role="radio" aria-checked="false" data-mode="sci">Científica</button>
+        </div>
+
+        <div class="themes" role="radiogroup" aria-label="Tema de color">
+          <button class="theme-dot" data-theme-pick="aurora" role="radio" aria-label="Tema Aurora"></button>
+          <button class="theme-dot" data-theme-pick="sunset" role="radio" aria-label="Tema Sunset"></button>
+          <button class="theme-dot" data-theme-pick="mint" role="radio" aria-label="Tema Mint"></button>
+        </div>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div class="display__meta">
+          <span class="chip" id="angleChip">DEG</span>
+          <span class="chip chip--mem" id="memChip" hidden>M</span>
+          <button class="icon-btn display__copy" id="copyBtn" aria-label="Copiar resultado" title="Copiar (Ctrl+C)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+          </button>
+        </div>
+        <div class="display__expr" id="expr">&nbsp;</div>
+        <div class="display__result" id="result">0</div>
+        <div class="display__preview" id="preview">&nbsp;</div>
+      </section>
+
+      <div class="memory" role="group" aria-label="Memoria">
+        <button class="mem-key" data-action="mc" title="Borrar memoria">MC</button>
+        <button class="mem-key" data-action="mr" title="Recuperar memoria">MR</button>
+        <button class="mem-key" data-action="mplus" title="Sumar a memoria">M+</button>
+        <button class="mem-key" data-action="mminus" title="Restar de memoria">M−</button>
+        <button class="mem-key mem-key--history" id="historyToggle" aria-controls="history" aria-expanded="false" aria-label="Mostrar historial">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+      </div>
+
+      <div class="sci-wrap" id="sciWrap">
+        <div class="sci-pad" role="group" aria-label="Funciones científicas">
+          <button class="key key--sci" data-action="lparen" data-key="(" tabindex="-1">(</button>
+          <button class="key key--sci" data-action="rparen" data-key=")" tabindex="-1">)</button>
+          <button class="key key--sci" data-action="postfix" data-value="²" tabindex="-1">x²</button>
+          <button class="key key--sci" data-action="op" data-value="^" data-key="^" tabindex="-1">xʸ</button>
+          <button class="key key--sci" data-action="func" data-value="sqrt" tabindex="-1">√</button>
+
+          <button class="key key--sci" data-action="func" data-value="sin" tabindex="-1">sin</button>
+          <button class="key key--sci" data-action="func" data-value="cos" tabindex="-1">cos</button>
+          <button class="key key--sci" data-action="func" data-value="tan" tabindex="-1">tan</button>
+          <button class="key key--sci" data-action="func" data-value="ln" tabindex="-1">ln</button>
+          <button class="key key--sci" data-action="func" data-value="log" tabindex="-1">log</button>
+
+          <button class="key key--sci" data-action="const" data-value="π" data-key="p" tabindex="-1">π</button>
+          <button class="key key--sci" data-action="const" data-value="e" data-key="e" tabindex="-1">e</button>
+          <button class="key key--sci" data-action="postfix" data-value="!" data-key="!" tabindex="-1">x!</button>
+          <button class="key key--sci" data-action="postfix" data-value="⁻¹" tabindex="-1">1/x</button>
+          <button class="key key--sci key--angle" data-action="angle" id="angleKey" tabindex="-1">RAD</button>
+        </div>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Teclado">
+        <button class="key key--func" data-action="clear" data-key="Escape" id="clearKey">AC</button>
+        <button class="key key--func" data-action="backspace" data-key="Backspace" aria-label="Borrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m12.5 9.5 5 5m0-5-5 5"/></svg>
+        </button>
+        <button class="key key--func" data-action="postfix" data-value="%" data-key="%">%</button>
+        <button class="key key--op" data-action="op" data-value="÷" data-key="/">÷</button>
+
+        <button class="key" data-action="digit" data-value="7" data-key="7">7</button>
+        <button class="key" data-action="digit" data-value="8" data-key="8">8</button>
+        <button class="key" data-action="digit" data-value="9" data-key="9">9</button>
+        <button class="key key--op" data-action="op" data-value="×" data-key="*">×</button>
+
+        <button class="key" data-action="digit" data-value="4" data-key="4">4</button>
+        <button class="key" data-action="digit" data-value="5" data-key="5">5</button>
+        <button class="key" data-action="digit" data-value="6" data-key="6">6</button>
+        <button class="key key--op" data-action="op" data-value="−" data-key="-">−</button>
+
+        <button class="key" data-action="digit" data-value="1" data-key="1">1</button>
+        <button class="key" data-action="digit" data-value="2" data-key="2">2</button>
+        <button class="key" data-action="digit" data-value="3" data-key="3">3</button>
+        <button class="key key--op" data-action="op" data-value="+" data-key="+">+</button>
+
+        <button class="key key--func" data-action="negate" aria-label="Cambiar signo">±</button>
+        <button class="key" data-action="digit" data-value="0" data-key="0">0</button>
+        <button class="key" data-action="decimal" data-key="." aria-label="Coma decimal">,</button>
+        <button class="key key--equals" data-action="equals" data-key="Enter">=</button>
+      </div>
+
+      <p class="kbd-hint">Teclado: <kbd>0-9</kbd> <kbd>+ - * /</kbd> <kbd>( )</kbd> <kbd>^</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></p>
     </section>
 
-    <section class="display" aria-live="polite">
-      <div class="display__expression" id="expression">&nbsp;</div>
-      <div class="display__output" id="output">0</div>
-    </section>
-
-    <section class="keypad" role="group" aria-label="Teclado numérico">
-      <button class="key key--func" data-action="clear">AC</button>
-      <button class="key key--func" data-action="backspace" aria-label="Borrar">⌫</button>
-      <button class="key key--func" data-action="percent">%</button>
-      <button class="key key--op" data-action="operator" data-value="÷">÷</button>
-
-      <button class="key key--digit" data-action="digit" data-value="7">7</button>
-      <button class="key key--digit" data-action="digit" data-value="8">8</button>
-      <button class="key key--digit" data-action="digit" data-value="9">9</button>
-      <button class="key key--op" data-action="operator" data-value="×">×</button>
-
-      <button class="key key--digit" data-action="digit" data-value="4">4</button>
-      <button class="key key--digit" data-action="digit" data-value="5">5</button>
-      <button class="key key--digit" data-action="digit" data-value="6">6</button>
-      <button class="key key--op" data-action="operator" data-value="−">−</button>
-
-      <button class="key key--digit" data-action="digit" data-value="1">1</button>
-      <button class="key key--digit" data-action="digit" data-value="2">2</button>
-      <button class="key key--digit" data-action="digit" data-value="3">3</button>
-      <button class="key key--op" data-action="operator" data-value="+">+</button>
-
-      <button class="key key--digit key--zero" data-action="digit" data-value="0">0</button>
-      <button class="key key--digit" data-action="decimal">.</button>
-      <button class="key key--equals" data-action="equals">=</button>
-    </section>
+    <aside class="history" id="history" aria-label="Historial de operaciones">
+      <header class="history__head">
+        <h2>Historial</h2>
+        <div class="history__actions">
+          <button class="history__clear" id="clearHistory">Limpiar</button>
+          <button class="icon-btn history__close" id="historyClose" aria-label="Cerrar historial">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <ol class="history__list" id="historyList"></ol>
+      <div class="history__empty" id="historyEmpty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>
+        <p>Tus cuentas van a aparecer acá.<br />Tocá una para reutilizar el resultado.</p>
+      </div>
+    </aside>
 
   </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script src="script.js"></script>
 </body>
