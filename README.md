@@ -1,4 +1,4 @@
-# Modelo 7 — Calculadora científica
+# Calculadora científica
 
 Calculadora web en HTML, CSS y JavaScript puro (sin frameworks, sin build, sin `eval()`).
 Interfaz de vidrio esmerilado sobre un fondo animado, con tres temas de color,

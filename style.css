@@ -1,5 +1,5 @@
 /* ==========================================================
-   Modelo 7 — sistema de diseño
+   Calculadora — sistema de diseño
    Tokens por tema → superficies de vidrio → teclado → historial
    ========================================================== */
 
@@ -164,7 +164,7 @@ button {
   position: relative;
 }
 .brand__mark::after {
-  content: '7';
+  content: '=';
   position: absolute;
   inset: 0;
   display: grid;

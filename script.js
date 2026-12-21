@@ -1,5 +1,5 @@
 /**
- * Modelo 7 — calculadora científica.
+ * Calculadora científica.
  *
  * Arquitectura:
  *  1. La entrada del usuario se guarda como una lista de tokens
